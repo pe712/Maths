@@ -10,6 +10,7 @@ header  = """
     <title>Maths lycée - PE BAVIERE </title>
   </head>
   <body>
+  Publié sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">licence CC BY-NC-SA</a>.
 """
 
 footer = """
