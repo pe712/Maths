@@ -20,116 +20,116 @@
 \vspace{-3mm}
 
 
-\section{Coordonnées d'un point du plan}
-% Calculer la distance entre deux points. 
+\section{Coordonnées d'un vecteur du plan}
+% Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires.
+% Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur.
+% Expression des coordonnées de \vecAB en fonction de celles de A et de B.
+% Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur.
 
-\begin{defi}{Repère du plan}{}
-	Soit $O$ un point, $\vec{i}$ et $\vec{j}$ deux vecteurs non colinéaires (à fortiori non nuls).
+On veut définir des coordonnées pour les vecteurs du plan.
 
-	Le triplet $\oij$ est appelé un repère du plan. Lorsque les directions des vecteurs $\vec{i}$ et $\vec{j}$ sont perpendiculaires, on dit que le repère est orthogonal. Si de plus, $\norm{\vec{i}}=\norm{\vec{j}}$, on dit que le repère est orthonormé.
+\begin{ex}{}{}
+
+	\begin{minipage}{.45\textwidth}
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.8]
+			% grid
+			\draw [color=lightgray,, xstep=1.0cm,ystep=1.0cm] (-6,-1) grid (1,5);
+			% \clip(-6,-0.5) rectangle (6,3.5);
+			% \draw [->,line width=2.pt,color=black] (0,-6) -- (0,6) node[anchor=north west] {y};
+
+			% \draw [->,line width=2.pt,color=black] (-6,0) -- (5.5,0) node[anchor=south east] {x};
+
+			% \foreach \y in {-2,-1,1,2,3,4}
+				% \draw (1pt,\y cm) -- (-1pt,\y cm) node[anchor=east] {$\y$};
+			% \foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5}
+				% \draw (\x cm, 1pt) -- (\x cm, -1pt) node[anchor=north] {$\x$};
+
+			\draw [->, color=red] (-5, 4) node[above] {$A$} -- (0,0) node[below] {$B$};
+			\draw [->,color=blue] (-5, 4) -- (0,4);
+			\draw [->,color=blue] (0, 4) -- (0,0);
+
+			\draw [color=red] (-3, 1) node[above] {$C$};
+			\fill[color=red] (-3,1) circle (2pt);
+
+
+			\draw[color=red] (-3,3) node {$\Large\vec{AB}$};
+		\end{tikzpicture}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{.45\textwidth}
+		Pour aller de $A$ à $B$ on fait :
+		\begin{itemize}
+			\item une translation de 5 carreaux vers la droite. Donc $x=5$.
+			\item une translation de 4 carreaux vers le bas. Donc $y=-4$.
+		\end{itemize}
+
+		On a donc $\vec{AB}\coordvp{\troum{6}}{\troum{-4}}$
+
+		\bigskip
+		Placer le point $C$ tel que $\vec{CD} \coordvp{-2}{-2}$.
+
+		Dessiner le vecteur $\vec{CD}$.
+	\end{minipage}
+
+\end{ex}
+
+\subsection{Définition}
+\begin{defi}{Base du plan}{}
+	Soit $\vec{i}$ et $\vec{j}$ deux vecteurs non colinéaires (à fortiori non nuls).
+
+	Le doublet $\bij$ est appelé une base du plan. Lorsque les directions des vecteurs $\vec{i}$ et $\vec{j}$ sont perpendiculaires, on dit que c'est une base orthogonale.
+
+	Si de plus, $\norm{\vec{i}}=\norm{\vec{j}}$, on dit que la base est orthonormé.
 
 	\begin{minipage}{.5\linewidth}
 	\begin{tikzpicture}
-	\def\xmin{-2} 
-	\def\xmax{5} 
-	\def\ymin{-1} 
+	\def\xmin{-2}
+	\def\xmax{5}
+	\def\ymin{-1}
 	\def\ymax{2}
-	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax); 
+	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
 	\draw [->] (-2,-2/3)--(5,5/3) node[above left]  {$x$};
 	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
 	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (3,1);
 	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
-	\draw[fill] (0,0) circle (0.05) node[below left] {O};
+	% \draw[fill] (0,0) circle (0.05) node[below left] {O};
     \end{tikzpicture}
 	\end{minipage}
 	\begin{minipage}{.5\linewidth}
 	\begin{tikzpicture}
-	\def\xmin{-2} 
-	\def\xmax{5} 
-	\def\ymin{-1} 
+	\def\xmin{-2}
+	\def\xmax{5}
+	\def\ymin{-1}
 	\def\ymax{2}
-	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax); 
+	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
 	\draw [->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
 	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
 	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
 	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
-	\draw[fill] (0,0) circle (0.05) node[below left] {O};
+	% \draw[fill] (0,0) circle (0.05) node[below left] {O};
 	\end{tikzpicture}
 	\end{minipage}
 
 \end{defi}
 
-\begin{defi}{Coordonnées d'un point}{}
-	Soit $A$ un point du plan. On peut décomposer le vecteur $\vec{OA}$ en une composante selon le vecteur $\vec{i}$ (abscisses) et une composante selon le vecteur $\vec{j}$ (ordonnées). On écrit alors avec des coefficients $x\in\R$ et $y\in\R$:
+Dans toute cette partie on se donne $\bij$ une base du plan.
 
-	$\vec{OA} = x\vec{i}+y\vec{j}$
-
-	$x$ et $y$ sont appelées \textbf{coordonnées du point} A. On note $A\coordpp{x}{y}$
-\end{defi}
-
-\begin{ex}{}{}
-	On place sur le repère suivant les points ...
-\end{ex}
-
-\begin{prop}{Distance entre deux points}{}
-	Soit $A\coordpp{x_A}{y_A}$ et $B\coordpp{x_B}{y_B}$. La distance $d$ de $A$ à $B$ est:
-
-	$$d=\sqrt{(x_A-x_B)^2+ (y_A-y_B)^2}$$
-
-	\smallskip
-	\begin{tikzpicture}
-	% Dimensions du repere
-	\def\xmin{-1} 
-	\def\xmax{6} 
-	\def\ymin{-1} 
-	\def\ymax{4}
-	% Grille
-	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax); 
-	% Annotations axes et unites
-	\draw [thick, ->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
-	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
-	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
-	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
-    \draw[red, fill] (1,3) circle (0.05) node[above left] {A};
-    \draw[blue, fill] (4, 2) circle (0.05) node[below right] {B};
-    \draw[red, thick] (1,0.1) -- (1, -0.1) node[below] {$x_A$};
-    \draw[blue, thick] (4,0.1) -- (4, -0.1) node[below] {$x_B$};
-    \draw[red, thick] (-0.1,3) -- (0.1,3) node[above left] {$y_A$};
-    \draw[blue, thick] (-0.1,2) -- (0.1,2) node[above left] {$y_B$};
-    \draw[very thick, <->] (4, 2) -- node[right] {$|y_A-y_B|$} (4, 3);
-    \draw[very thick, <->] (4, 3) -- node[above] {$|x_A-x_B|$} (1, 3);
-    \draw[thick] (4, 2) -- node[below] {$d$} (1, 3);
-	\end{tikzpicture}
-\end{prop}
-
-\begin{rem}{}{}
-	La distance de $A$ à $B$ est également la norme $\norm{\vec{AB}}$.
-\end{rem}
-
-\section{Coordonnées d'un vecteur du plan}
-Dans toute cette partie on se donne $\oij$ un repère du plan. 
-
-\subsection{Définition}
-% Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires. 
-% Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur. 
-% Expression des coordonnées de \vecAB en fonction de celles de A et de B. 
-% Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur. 
 
 \begin{defi}{Coordonnées d'un vecteur}{}
-	Soit $\vecu$ un vecteur. On procède à la décomposition de $\vecu$ selon $\vec{i}$ et $\vec{j}$ avec des coefficients $x\in\R$ et $y\in\R$:
+	Soit $\vecu$ un vecteur. Il existe des coefficients $x\in\R$ et $y\in\R$ tels que:
 
-	$\vecu = x\vec{i}+y\vec{j}$
+	$$\vecu = x\vec{i}+y\vec{j}$$
 
-	$x$ et $y$ sont appelées coordonnées du vecteur. On note $\vecu\coordvp{x}{y}$
+	On dit que l'on a décomposé $\vecu$ dans la base $\bij$. $x$ et $y$ sont appelées \textbf{coordonnées du vecteur}. On note $\vecu\coordvp{x}{y}$.
 
 	    \begin{tikzpicture}
     	% Dimensions du repere
-        \def\xmin{-1} 
-    	\def\xmax{5} 
-    	\def\ymin{-1} 
+        \def\xmin{-1}
+    	\def\xmax{5}
+    	\def\ymin{-1}
     	\def\ymax{3}
-        
-        \draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax); 
+
+        \draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
 
     	% Annotations axes et unites
     	\draw [->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
@@ -137,7 +137,7 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
     	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
     	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
     	% Clip pour que les figures ne sortent pas du cadre
-        
+
 		\draw[red, thick, ->] (2,1) -- node[above] {$\vec{u}$} (5,2);
 		\draw[blue, thick, dotted] (2,1) -- node[below] {$x\vec{i}$} (5,1);
 		\draw[blue, thick, dotted] (5,1) -- node[right] {$y\vec{j}$} (5,2);
@@ -148,12 +148,12 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 	\begin{minipage}{.5\linewidth}
 		        \begin{tikzpicture}
     	% Dimensions du repere
-        \def\xmin{-1} 
-    	\def\xmax{5} 
-    	\def\ymin{-1} 
+        \def\xmin{-1}
+    	\def\xmax{5}
+    	\def\ymin{-1}
     	\def\ymax{3}
-        
-        \draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax); 
+
+        \draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
 		\draw [->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
     	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
     	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
@@ -167,65 +167,10 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 		\end{tikzpicture}
 	\end{minipage}
 	\begin{minipage}{.5\linewidth}
-		On lit sur le graphique $\vecu\coordvp{3}{-1}$ et \quad $\vecv\coordvp{-1}{-3}$. 
+		On lit sur le graphique $\vecu\coordvp{3}{-1}$ et \quad $\vecv\coordvp{-1}{-3}$.
 		On peut placer le point B sachant que le vecteur $\vec{AB}\coordvp{-2}{0}$.
 	\end{minipage}
 \end{ex}
-
-
-\begin{methode}{Déterminer graphiqument les coordonnées d'un vecteur $\vec{AB}$}{}
-	\begin{minipage}{.7\textwidth}
-		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm,scale=0.9]
-			% grid
-			\draw [color=lightgray,, xstep=1.0cm,ystep=1.0cm] (-6,-3) grid (6,6);
-			\clip(-6,-3) rectangle (6,6);
-			\draw [->,line width=2.pt,color=black] (0,-6) -- (0,6) node[anchor=north west] {y};
-
-			\draw [->,line width=2.pt,color=black] (-6,0) -- (6,0) node[anchor=south east] {x};
-
-			\foreach \y in {-2,-1,1,2,3,4,5}
-				\draw (1pt,\y cm) -- (-1pt,\y cm) node[anchor=east] {$\y$};
-			\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5}
-				\draw (\x cm, 1pt) -- (\x cm, -1pt) node[anchor=north] {$\x$};
-
-			\draw [->,line width=2.pt,color=red] (-5, 4) node[above] {$A$} -- (3,-2) node[below] {$B$};
-			\draw [->,color=blue] (-5, 4) -- (3,4);
-			\draw [->,color=blue] (3, 4) -- (3,-2);
-
-			\draw [color=red] (-3, -1) node[above] {$C$};
-			\fill[color=red] (-3,-1) circle (2pt);
-
-
-			\draw[color=red] (-2,3) node {$\Large\vec{AB}$};
-		\end{tikzpicture}
-	\end{minipage}
-	\hfill
-	\begin{minipage}{.3\textwidth}
-		Pour aller de $A$ à $B$ on fait :
-		\begin{itemize}
-			\item une translation de \textbf{\trou{8} carreaux vers la \trou{droite}}. Donc $x=\troum{8}$.
-			\item une translation de \textbf{\trou{6} carreaux vers le \trou{bas}}. Donc $y=\troum{-6}$.
-		\end{itemize}
-
-		On a donc $\vec{AB}\coordvp{\troum{8}}{\troum{-6}}$
-
-		\bigskip
-		Placer le point $C$ tel que $\vec{CD} \coordvp{-2}{-2}$.
-
-		Dessiner le vecteur $\vec{CD}$.
-	\end{minipage}
-\end{methode}
-
-
-\begin{prop}{Coordonnées du vecteur $\vec{OA}$}{}
-	Soit $A\coordpp{x_A}{y_A}$ un point du plan. 
-	
-	Les coordonnées du vecteur $\vec{OA}$ sont celles du point A. On a donc $\vec{OA}\coordvp{x_A}{y_A}$.
-\end{prop}
-
-\begin{dem}{}{}
-	Par définition des coordonnées du point $A$, $\vec{OA} = x_A\vec{i}+y_A\vec{j}$. Ainsi par définition des coordonnées d'un vecteur, $\vec{OA}\coordvp{x_A}{y_A}$
-\end{dem}
 
 
 \begin{prop}{Norme d'un vecteur}{}
@@ -233,33 +178,91 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 \end{prop}
 
 \begin{dem}{}{}
-	Comme pour le calcul de la distance entre deux points, il s'agit d'une application du théorème de Pythagore.
+
+	\begin{minipage}{0.45\linewidth}
+		 \begin{tikzpicture}
+    	% Dimensions du repere
+        \def\xmin{-1}
+    	\def\xmax{5}
+    	\def\ymin{-1}
+    	\def\ymax{3}
+
+        \draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
+
+    	% Annotations axes et unites
+    	\draw [->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
+    	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
+    	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
+    	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
+    	% Clip pour que les figures ne sortent pas du cadre
+
+		\draw[red, thick, ->] (2,1) -- node[above] {$\vec{u}$} (5,2);
+		\draw[blue, thick, dotted] (2,1) -- node[below] {$x\vec{i}$} (5,1);
+		\draw[blue, thick, dotted] (5,1) -- node[right] {$y\vec{j}$} (5,2);
+	\end{tikzpicture}
+
+	\end{minipage}
+	\begin{minipage}{0.45\linewidth}
+	  On applique le théorème de Pythagore.
+	\end{minipage}
 \end{dem}
 
 \begin{ex}{}{}
-	Calculer la norme du vecteur $\vecu \coordvp{-3}{4}$.
+	Calculons la norme du vecteur $\vecu \coordvp{-3}{4}$.
 	\begin{reponse}
 	$||\vecu||=\sqrt{(-3)^2+4^2}=\sqrt{9+16}=\sqrt{25}=5$
 	\end{reponse}
 \end{ex}
 
 \begin{prop}{Egalité de vecteurs}{}
-	Deux vecteurs $\vecu\coordvp{x_u}{y_u}$ et $\vecv\coordvp{x_v}{y_v}$ sont égaux si et seulement si leurs coordonnées sont égales (c'est-à-dire $\syst{x_u&=&x_v\\y_u&=&y_v}$)
+	Deux vecteurs $\vecu\coordvp{x}{y}$ et $\vecv\coordvp{x'}{y'}$ sont égaux si et seulement si leurs coordonnées sont égales (c'est-à-dire $x=x'$ et $y=y'$).
 \end{prop}
+
+\begin{rem}{}{}
+  On rappelle les autres manières connues pour montrer une égalité $\vec{AB}=\vec{CD}$:
+  \begin{itemize}
+	\item Les translations sont identiques.
+	\item Le quadrilatère ABDC est un parallélogramme.
+	\item Les vecteurs ont même direction, même sens et même norme.
+  \end{itemize}
+\end{rem}
+
+
+
+% \begin{prop}{Coordonnées du vecteur $\vec{OA}$}{}
+% 	Soit $A\coordpp{x_A}{y_A}$ un point du plan.
+
+% 	Les coordonnées du vecteur $\vec{OA}$ sont celles du point A. On a donc $\vec{OA}\coordvp{x_A}{y_A}$.
+% \end{prop}
+
+% \begin{dem}{}{}
+% 	Par définition des coordonnées du point $A$, $\vec{OA} = x_A\vec{i}+y_A\vec{j}$. Ainsi par définition des coordonnées d'un vecteur, $\vec{OA}\coordvp{x_A}{y_A}$
+% \end{dem}
 
 
 \subsection{Opérations sur les vecteurs}
-% Produit d’un vecteur par un nombre réel. 	
-% Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. 
+% Produit d’un vecteur par un nombre réel.
+% Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel.
 
 \begin{prop}{Opérations sur les vecteurs}{}
-	Soient les vecteurs $\vecu \coordvp{x_u}{y_u}$ et $\vecv \coordvp{x_v}{y_v}$. Soit $k\in\R$.
+	Soient les vecteurs $\vecu \coordvp{x}{y}$ et $\vecv \coordvp{x'}{y'}$. Soit $k\in\R$.
 
 	\begin{itemize}
-		\item $(\vecu+\vecv) \coordvp{x_u+x_v}{y_u+y_v}$
-		\item $(k\vecu) \coordvp{k\, x_u}{k\, y_u}$
+		\item $(\vecu+\vecv) \coordvp{x+x'}{y+y'}$
+		\item $(k\vecu) \coordvp{k\, x}{k\, y}$
 	\end{itemize}
 \end{prop}
+
+\begin{dem}{}{}
+  Par définition des coordonnées, on peut décomposer les vecteurs $\vecu$ et $\vecv$ dans la base $oij$:
+  $\vecu=x\veci+y\vecj$ et $\vecv=x'\veci+y'\vecj$
+
+	Donc $\vecu+\vecv=x\veci+y\vecj + x'\veci+y'\vecj = (x+x')\veci+(y+y')\vecj$.
+
+	Donc, en revenant à la définition, $\vecu+\vecv$ a pour coordonnées $\coordvp{x+x'}{y+y'}$
+
+	On procède de même pour $k\vecu$.
+\end{dem}
 
 \begin{ex}{}{}
 	Soient $\vecu \coordvp{2}{-7}$ et $\vecv \coordvp{-3}{4}$. Déterminer les coordonnées du vecteur $\vecw = 3\vecu-2\vecv$.
@@ -268,6 +271,71 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 	$\troum{3\times\coordvp{2}{-7} -2\times\coordvp{-3}{4}} = \troum{\coordvp{6-(-6)}{-14-8}}$
 
 	Donc $\vecw\coordvp{\troum{12}}{\troum{22}}$.
+\end{ex}
+
+
+
+\section{Coordonnées d'un point du plan}
+% Calculer la distance entre deux points.
+
+\begin{defi}{Repère du plan}{}
+	Soit $O$ un point du plan appelé origine et $\bij$ une base. Le triplet $\oij$ est appelé un \textbf{repère} du plan.
+
+	De même on définit le \textbf{repère orthogonal} et le \textbf{repère orthonormé}.
+
+		\begin{minipage}{.5\linewidth}
+	\begin{tikzpicture}
+	\def\xmin{-2}
+	\def\xmax{5}
+	\def\ymin{-1}
+	\def\ymax{2}
+	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
+	\draw [->] (-2,-2/3)--(5,5/3) node[above left]  {$x$};
+	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
+	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (3,1);
+	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
+	\draw[fill] (0,0) circle (0.05) node[below left] {O};
+    \end{tikzpicture}
+	\end{minipage}
+	\begin{minipage}{.5\linewidth}
+	\begin{tikzpicture}
+	\def\xmin{-2}
+	\def\xmax{5}
+	\def\ymin{-1}
+	\def\ymax{2}
+	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
+	\draw [->] (\xmin,0)--(\xmax,0) node[above left]  {$x$};
+	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
+	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (1,0);
+	\draw [->,very thick] (0,0)-- node[left] {$\vec{j}$} (0,1);
+	\draw[fill] (0,0) circle (0.05) node[below left] {O};
+	\end{tikzpicture}
+	\end{minipage}
+\end{defi}
+
+Dans toute cette partie on se donne $\oij$ un repère du plan.
+
+\begin{defi}{Coordonnées d'un point}{}
+	Soit $A$ un point du plan. Soient $x,y\in\R$ les coordonnées du vecteur $OA$. Alors il s'agit aussi des \textbf{coordonnées du point} A. On note $A\coordpp{x}{y}$.
+\end{defi}
+
+\begin{ex}{}{}
+	Dans le repère ci-dessus, on place le point $A\coordpp{1}{2}$. Pour cela, on translate le point $O$ selon le vecteur $\veci+2\vecj$.
+
+	\begin{tikzpicture}
+	\def\xmin{-2}
+	\def\xmax{5}
+	\def\ymin{-1}
+	\def\ymax{3}
+	\draw [very thin] (\xmin,\ymin) grid (\xmax,\ymax);
+	\draw [->] (-2,-2/3)--(5,5/3) node[above left]  {$x$};
+	\draw [->] (0,\ymin)--(0,\ymax) node[below right] {$y$};
+	\draw [->,very thick] (0,2)-- node[below] {$\vec{i}$} (3,3);
+	\draw [->,very thick] (0,0)-- node[below] {$\vec{i}$} (3,1);
+	\draw [->,very thick] (0,0)-- node[left] {$\vec{2j}$} (0,2);
+	\draw[fill] (0,0) circle (0.05) node[below left] {O};
+	\draw[fill] (3,3) circle (0.05) node[below left] {A};
+    \end{tikzpicture}
 \end{ex}
 
 \begin{prop}{Coordonnées du vecteur $\vec{AB}$}{}
@@ -288,12 +356,27 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 		- \coordvp{\troum{x_A}}{\troum{y_A}}$.
 \end{dem}
 
+\begin{cor}{Distance entre deux points}{}
+	Soit $A\coordpp{x_A}{y_A}$ et $B\coordpp{x_B}{y_B}$. La distance $d$ de $A$ à $B$ est:
+
+	$$d=\sqrt{(x_A-x_B)^2+ (y_A-y_B)^2}$$
+\end{cor}
+
+\begin{ex}{}{}
+	Soit $A\coordpp{-2}{4}$ et $B\coordpp{-3}{-3}$.
+
+	Alors $AB=\sqrt{(-1)^2+(-7)^2}=\sqrt{50} = 5\sqrt{2}$.
+\end{ex}
+
+\begin{dem}{}{}
+  $$AB=\norm{\vec{AB}}=\norm{\coordvp{x_B-x_A}{y_B-y_A}}=\sqrt{(x_B-x_A)^2+ (y_B-y_A)^2}$$
+\end{dem}
 
 \section{Colinéarité de deux vecteurs}
-% Colinéarité de deux vecteurs. 
+% Colinéarité de deux vecteurs.
 % Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme.
-% Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées. 
-% Caractériser alignement et parallélisme par la colinéarité de vecteurs. 
+% Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées.
+% Caractériser alignement et parallélisme par la colinéarité de vecteurs.
 
 \subsection{Rappels}
 
@@ -471,8 +554,8 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 \end{ex}
 
 \section{Milieu d'un segment}
-% Caractérisation vectorielle du milieu d’un segment 
-% Calculer les coordonnées du milieu d’un segment. 
+% Caractérisation vectorielle du milieu d’un segment
+% Calculer les coordonnées du milieu d’un segment.
 
 
 \newpage
