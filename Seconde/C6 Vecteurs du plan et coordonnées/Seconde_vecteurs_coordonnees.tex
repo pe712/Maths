@@ -362,15 +362,38 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 	$$d=\sqrt{(x_A-x_B)^2+ (y_A-y_B)^2}$$
 \end{cor}
 
+\begin{dem}{}{}
+  $$AB=\norm{\vec{AB}}=\norm{\coordvp{x_B-x_A}{y_B-y_A}}=\sqrt{(x_B-x_A)^2+ (y_B-y_A)^2}$$
+\end{dem}
+
 \begin{ex}{}{}
 	Soit $A\coordpp{-2}{4}$ et $B\coordpp{-3}{-3}$.
 
 	Alors $AB=\sqrt{(-1)^2+(-7)^2}=\sqrt{50} = 5\sqrt{2}$.
 \end{ex}
 
+\begin{prop}{Milieu d'un segment}{}
+	% Caractérisation vectorielle du milieu d’un segment
+	% Calculer les coordonnées du milieu d’un segment.
+  \begin{itemize}
+	\item
+	M est le milieu du segment [AB] si et seulement $\vec{AM}=\vec{MB}$.
+	\item
+	Les coordonnées $\coordpp{x}{y}$ du milieu du segment [AB] sont $x=\frac{x_A+x_B}{2}$ et $y=\frac{y_A+y_B}{2}$.
+\end{itemize}
+\end{prop}
+
 \begin{dem}{}{}
-  $$AB=\norm{\vec{AB}}=\norm{\coordvp{x_B-x_A}{y_B-y_A}}=\sqrt{(x_B-x_A)^2+ (y_B-y_A)^2}$$
+  Soit $x,y\in\R$ les coordonnées du point M milieu du segment [AB].
+
+  Alors $\vec{AM}\coordvp{x_A-x}{y_A-y}$ et $\vec{MB}\coordvp{x-x_B}{y-y_B}$.
+
+  On résout alors $x_A-x = x-x_B$ et on trouve $x=\frac{x_A+x_B}{2}$. On trouve de même $y=\frac{y_A+y_B}{2}$.
 \end{dem}
+
+\begin{rem}{}{}
+	Pour trouver le milieu, on fait la moyenne des coordonnées.
+\end{rem}
 
 \section{Colinéarité de deux vecteurs}
 % Colinéarité de deux vecteurs.
@@ -380,16 +403,20 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 
 \subsection{Rappels}
 
-\vspace{-3mm}
-\noindent \begin{minipage}{9cm}
-	\begin{defi}{Colinéarité de deux vecteurs}{}
-		Deux vecteurs $\vec{u}$ et $\vec{v}$ sont \textbf{colinéaires} s'il existe un réel $k$ non nul tel que $$\vec{v}=k\vec{u}$$
-	\end{defi}
-	Autrement dit, les vecteurs $\vec{u}$ et $\vec{v}$ ont la même direction.
-	Sur le dessin ci-dessous, tous les vecteurs dessinés sont colinéaires entre eux.
-\end{minipage}
-\hspace{0.2cm}
-\begin{minipage}{7cm}
+% \begin{minipage}{0.45\linewidth}
+  \begin{defi}{Vecteurs colinéaires}{}
+	Le vecteur nul $\vec{0}$ est colinéaire à tous les vecteurs.
+
+	Soit $\vecu, \vecv$ deux vecteurs non nuls. S'ils ont même direction, alors on dit qu'ils sont \bf{colinéaires}.
+\end{defi}
+
+\begin{prop}{}{}
+  Deux vecteurs $\vecu$ et $\vecv$ sont colinéaires si et seulement s'il existe $k\in\R$ tel que $\vecu = k\vecv$.
+\end{prop}
+
+% \end{minipage}
+\begin{minipage}{0.45\linewidth}
+  	Sur le dessin ci-dessous, tous les vecteurs dessinés sont colinéaires entre eux.
 	\begin{center}
 		\definecolor{ffqqqq}{rgb}{1.,0.,0.}
 		\definecolor{cqcqcq}{rgb}{0.7529411764705882,0.7529411764705882,0.7529411764705882}
@@ -417,7 +444,7 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 
 	\noindent Le déterminant de $(\vec{u};\vec{v})$ est le réel tel que :
 	\[
-	\det{\vecu}{\vecv} = \Det{\textcolor{red}{x} & \textcolor{blue}{x'}F \textcolor{blue}{y} & \textcolor{red}{y'} }= \textcolor{red}{x}\textcolor{red}{y'}-\textcolor{blue}{y}\textcolor{blue}{x'}
+	\det{\vecu}{\vecv} = \Det{\textcolor{red}{x} & \textcolor{blue}{x'} \\ \textcolor{blue}{y} & \textcolor{red}{y'} }= \textcolor{red}{x}\textcolor{red}{y'}-\textcolor{blue}{y}\textcolor{blue}{x'}
 	\]
 \end{defi}
 
@@ -552,10 +579,6 @@ Dans toute cette partie on se donne $\oij$ un repère du plan.
 		\end{tikzpicture}
 	\end{minipage}
 \end{ex}
-
-\section{Milieu d'un segment}
-% Caractérisation vectorielle du milieu d’un segment
-% Calculer les coordonnées du milieu d’un segment.
 
 
 \newpage
