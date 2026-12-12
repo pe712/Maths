@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 \documentclass[10pt,a4paper,openany,twoside,prof]{book}
 
 \usepackage{layout_cours}
@@ -464,4 +465,596 @@ On peut vérifier que $\sqrt{2.25} = 1.5$. En effet, $1.5^2 = 2.25$. Donc 1.5 es
 \sectionexo{Racines carrées}
 
 
+=======
+\documentclass[10pt,a4paper,openany,twoside,prof]{book}
+
+\usepackage{layout_cours}
+
+\begin{document}
+	\chapnumber{4} % numéro du chapitre
+	\titre{Nombres réels} % titre du chapitre
+	\classe{Seconde} % classe
+	\entetegal{}
+
+	% Debut du texte
+	% **************
+	\vspace{-7mm}
+	\paragraph*{Objectif du chapitre:}
+	\begin{itemize}
+		\vspace{-2mm}
+		\setlength\itemsep{-1mm}
+		\item Utiliser l'intersection et l'union d'ensembles
+		\item Définir et réprésenter des intervalles
+		\item Introduire la valeur absolue pour mesurer la distance entre deux réels
+		\item Calculer des puissances de réels et des racines carrées
+	\end{itemize}
+	\vspace{-7mm}
+
+\section{Théorie des ensemble}
+
+\subsection{Intervalles}
+% Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ] –∞, a], [a, b], etc.
+% Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné.
+
+\begin{defi}{Intervalle borné}{}
+	Soit $a, b\in\R$ des réels avec $a\le b$. Soit $I$ l'ensemble des nombres réels compris entre $a$ et $b$. On dit que $I$ est un \bf{intervalle borné} dont les bornes sont $a$ et $b$. Les bornes peuvent appartenir à l'intervalle ou pas.
+\end{defi}
+
+\begin{notation}{}{}
+	On note un intervalle avec les extrémités entre crochets. Le crochet est tourné vers l'interieur lorsque l'extrémité appartient à l'intervalle.
+
+Il y a donc quatre types d'intervalles bornés:
+	\begin{itemize}
+		\item L'ensemble des nombres réels $x\in\R$ tels que $a\le x\le b$. On le note $I = \ff{a}{b}$. Les deux extrémités appartiennent à $I$.
+		\item  L'ensemble des nombres réels $x\in\R$ tels que $a<x\le b$. On le note $I = \of{a}{b}$. $b$ appartient à $I$ mais pas $a$.
+		\item L'ensemble $I = \fo{a}{b}$.
+		\item L'ensemble $I = \oo{a}{b}$.
+	\end{itemize}
+\end{notation}
+
+\begin{ex}{}{}
+    	$I = \ff{0}{5}$ est l'ensemble des nombres entre 0 et 5. Il y a par exemple $0, \quad 3/5, \quad 4.1235456 \quad$ et $\sqrt{2}$ dedans.
+
+
+	$J =\fo{0}{\pi}$ est l'ensemble des nombres positifs strictement plus petits que $\pi$.
+
+  \begin{tikzpicture}
+    	\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+    	\draw[thick] (0, 0.1) -- (0, -0.1) node [below left] {0};
+    	\draw[thick] (1, 0.1) -- (1, -0.1) node [below] {1};
+    	\draw[red, very thick] (0, 0) --  node [below] {$\ff{0}{5}$} (5, -0);
+    	\draw[red, very thick] (0.2, 0.5) --  (0, 0.5) -- (0, -0.5) -- (0.2, -0.5);
+    	\draw[red, very thick] (4.8, 0.5) --  (5, 0.5) -- (5, -0.5) -- (4.8, -0.5);
+		\end{tikzpicture}
+
+        \begin{tikzpicture}
+    	\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+        \node [below right] at (3.14, 0) {$\pi$};
+    	\draw[thick] (0, 0.1) -- (0, -0.1) node [below left] {0};
+    	\draw[thick] (1, 0.1) -- (1, -0.1) node [below] {1};
+    	\draw[red, very thick] (0, 0) --  node [below] {$\fo{0}{\pi}$} (3.14, -0);
+    	\draw[red, very thick] (0.2, 0.5) --  (0, 0.5) -- (0, -0.5) -- (0.2, -0.5);
+    	\draw[red, very thick] (3.34, 0.5) --  (3.14, 0.5) -- (3.14, -0.5) -- (3.34, -0.5);
+		\end{tikzpicture}
+\end{ex}
+
+\begin{rem}{}{}
+	Un intervalle est donc une partie "sans trous" de l'ensemble des nombres réels $\R$.
+\end{rem}
+
+
+
+
+\begin{defi}{Intervalle non borné}{}
+	Soit $a\in\R$ un réel. Soit $I$ l'ensemble des nombres réels plus grand que $a$. La borne $a$ peut appartenir à $I$ ou pas. De même, on définit l'ensemble $J$ des nombres réels plus petis que $a$.
+
+	On dit que $I$, $J$ et l'ensemble $\R$ entier sont des \bf{intervalles non bornés}.
+\end{defi}
+
+\begin{notation}{}{}
+	Pour un intervalle non borné, on remplace une extrémité par $+\infty$ ou $-\infty$. Le crochet est toujours ouvert de ce côté, car l'infini n'est pas un nombre réel.
+\end{notation}
+
+\begin{exs}{}{}
+	$I = \fo{0}{+\infty}$ est l'ensemble des nombres positifs.
+
+	$J = \oo{-\infty}{5}$ est l'ensemble des nombres strictement plus petits que $5$.
+
+    \begin{tikzpicture}
+    	\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+    	\draw[thick] (0, 0.1) -- (0, -0.1) node [below left] {0};
+    	\draw[thick] (1, 0.1) -- (1, -0.1) node [below] {1};
+    	\draw[red, very thick] (0.2, 0.5) --  (0, 0.5) -- (0, -0.5) -- (0.2, -0.5);
+    	\draw[red, very thick] (0, 0) --  node [below] {$I=\fo{0}{+\infty}$} (7, -0);
+		\end{tikzpicture}
+
+            \begin{tikzpicture}
+    	\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+    	\draw[thick] (0, 0.1) -- (0, -0.1) node [below left] {0};
+    	\draw[thick] (1, 0.1) -- (1, -0.1) node [below] {1};
+    	\draw[red, very thick] (5.2, 0.5) --  (5, 0.5) -- (5, -0.5) -- (5.2, -0.5);
+    	\draw[red, very thick] (-2,0) --  node [above] {$J = \oo{-\infty}{5}$} (5, -0);
+		\end{tikzpicture}
+\end{exs}
+
+
+\begin{prop}{}{}
+	Un intervalle borné correspond à un segment de la droite réelle.
+
+	Un intervalle non borné correspond à une demi-droite ou a la droite réelle entière.
+\end{prop}
+
+\subsection{Union et intersection}
+% TODO
+\begin{defi}{Union et intersection}{}
+  Soient A et B deux ensembles.
+\begin{itemize}
+	\item L'ensemble $A\cap B$ (se lit \og $A$ inter $B$) est l'ensemble des éléments qui sont dans $A$ et dans $B$. On l'appelle \textbf{intersection} entre $A$ et $B$.
+	\item L'ensemble $A\cup B$ (se lit \og $A$ union $B$) est l'ensemble des éléments qui sont dans $A$ ou dans $B$. On l'appelle \textbf{union} de $A$ et $B$.
+\end{itemize}
+
+\begin{minipage}{.45\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[color=black,thick] (-2cm, -1.5cm) rectangle (2cm, 2cm);
+\node[color=black,right] at (2cm,1.5cm) {\large{$\Omega$}};
+\begin{scope}
+\clip (0.5cm,0.2cm) circle (0.75cm);
+\fill[fill=orange!50] (-0.5cm,-0.3cm) circle (0.75cm);
+\end{scope}
+\draw[color=blue] (0.5cm,0.2cm) circle (0.75cm) node {\large{$A$}};
+\draw[color=red!70!black] (-0.5cm,-0.3cm) circle (0.75cm) node {\large{$B$}};
+\node[above] at (-0.7cm,0.8cm) {\large{$A\cap B$}};
+%\fill[fill=violet!20] (2.125cm,-1.5cm) rectangle +(0.5cm,0.5cm) node[color=violet,pos=0.5,right=0.25cm] {$P$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\begin{minipage}{.45\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[color=black,thick] (-2cm, -1.5cm) rectangle (2cm, 2cm);
+\node[color=black,right] at (2cm,1.5cm) {\large{$\Omega$}};
+\fill[fill=orange!50] (0.5cm,0.2cm) circle (0.75cm);
+\fill[fill=orange!50] (-0.5cm,-0.3cm) circle (0.75cm);
+\begin{scope}
+\clip (0.5cm,0.2cm) circle (0.75cm);
+\fill[fill=orange!50] (-0.5cm,-0.3cm) circle (0.75cm);
+\end{scope}
+\draw[color=blue] (0.5cm,0.2cm) circle (0.75cm) node {\large{$A$}};
+\draw[color=red!70!black] (-0.5cm,-0.3cm) circle (0.75cm) node {\large{$B$}};
+\node[above] at (-0.7cm,0.8cm) {\large{$A\cup B$}};
+%\fill[fill=violet!20] (2.125cm,-1.5cm) rectangle +(0.5cm,0.5cm) node[color=violet,pos=0.5,right=0.25cm] {\large{$P$}};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{defi}
+
+\begin{ex}{}{}
+  Soient $A = \Z$, $B=\{1;\quad \pi;\quad -5;\quad 3;\quad1.4\}$, $C=\of{-5}{1}$, $D=\of{-\infty}{-3}$ et $E=\{1; \quad4\}$.
+
+	On a:
+	\begin{itemize}
+		\item
+		$A\cap B=\{-5;\quad 1;\quad 3\}$
+		\item $A\cap C=\{-4;\quad -3;\quad -2;\quad-1;\quad0;\quad1\};$
+		\item $C\cap D = \of{-5}{-3}$
+		\item $B\cup E = \{-5;\quad 1;\quad \pi;\quad 1.4;\quad 3;\quad \}$
+	\end{itemize}
+\end{ex}
+
+\section{Valeur absolue}
+% Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels.
+% Relation √a2 = |a|.
+
+\begin{defi}{Valeur absolue}{}
+Soit $a$ un nombre réel.
+
+ On appelle \textbf{valeur absolue} de $a$, la distance entre $a$ et $0$. On note cette distance $|a|$. C'est donc un nombre positif.
+\end{defi}
+
+\smallskip
+\begin{ex}{}{}
+Essayons de déterminer $|-12|$.\medskip
+
+ On sait d'après la définition précédente que $|-12|$ est la \\distance entre $0$ et $-12$. On représente la droite des réels, \\puis (en rouge) la distance entre $0$ et $-12$:
+
+\vspace{-15mm}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.4]
+\def\xY{-15};
+\def\yY{-1.5};
+\def\xZ{5};
+\def\yZ{1};
+\coordinate (Y) at (\xY,\yY);
+\coordinate (Z) at (\xZ,\yZ);
+\draw[step=0.5cm, lightgray, very thin] (Y) grid (Z);
+\draw[step=1cm, gray,thin] (Y) grid (Z);
+\draw[ ->,thick] (\xY, 0) -- (\xZ, 0) node[below left]{$x$};
+\foreach \x in {0,1}	\draw[very thick](\x,0.2cm)--(\x,-0.2cm) node[below,fill=white]{\footnotesize \x};
+\def\xbornea{-12};
+\def\orientationa{1};
+\draw(\xbornea,-1)node[fill=white]{\xbornea};
+\def\xborneb{0};
+\def\orientationb{1};
+\draw[line width=2pt,red](\xbornea,0)--(\xborneb,0);
+\end{tikzpicture}
+\end{flushright}
+
+ On trouve |-12|=12.
+\end{ex}
+
+\begin{prop}{}{}
+  Soit $a\in\R$.
+  \begin{itemize}
+    \item Si $a\ge0$, alors $|a| =  a$.
+    \item si $a\le0$, alors $|a| =  -a$
+  \end{itemize}
+\end{prop}
+
+\section{Distance entre les réels}
+% Inéquation du type |𝑥 – a| ⩽  r. Représentation graphique des solutions, intervalle [a – r, a + r].
+
+\begin{ex}{}{}
+  Réprésenter les nombres $a=2$ et $b=11$ sur la droite réelle. Quelle est la distance entre $a$ et $b$? Exprimer cette distance en fonction de $a$ et $b$.
+
+  La formule est-elle encore valide si $a=11$ et $b=2$? Et si $a=2$ et $b=-11$?
+
+  Essayons de déterminer $|2-11|$.\medskip
+
+ On sait d'après la définition précédente que $|2-11|$ est la \\distance entre $2$ et $11$. On représente la droite des réel, \\puis (en rouge) la distance entre $2$ et $11$:
+\\
+\vspace{-19mm}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.4]
+\def\xY{-3};
+\def\yY{-1.5};
+\def\xZ{15};
+\def\yZ{1};
+\coordinate (Y) at (\xY,\yY);
+\coordinate (Z) at (\xZ,\yZ);
+\draw[step=0.5cm, lightgray, very thin] (Y) grid (Z);
+\draw[step=1cm, gray,thin] (Y) grid (Z);
+\draw[ ->,thick] (\xY, 0) -- (\xZ, 0) node[below left]{$x$};
+\foreach \x in {0,1}	\draw[very thick](\x,0.2cm)--(\x,-0.2cm) node[below,fill=white]{\footnotesize \x};
+\def\xbornea{2};
+\def\orientationa{1};
+\draw(\xbornea,-1)node[fill=white]{\xbornea};
+\def\xborneb{11};
+\def\orientationb{1};
+\draw(\xborneb,-1)node[fill=white]{\xborneb};
+\draw[line width=2pt,red](\xbornea,0)--(\xborneb,0);
+\end{tikzpicture}
+\end{flushright}
+
+ La distance entre $2$ et $11$ vaut $9$. On a $|2-11| = 9$
+\end{ex}
+
+\bigskip
+ Avec la notation valeur absolue, il est possible de calculer la distance entre deux nombres réels:
+
+\begin{prop}{}{}
+Soient $a$ et $b$ deux nombres réels. $|a-b|$ ou $|b-a|$ est la distance entre $a$ et $b$
+\end{prop}
+
+\begin{rem}{}{}
+  Dans le cas ou $b=0$, on retrouve la définition de la valeur absolue: la distance de $a$ à 0 est $|a-0|$ c'est à dire $|a|$.
+\end{rem}
+
+\begin{prop}{Inéquation $|x-a|\le r$}{}
+	Soit $a\in\R$, $r\in\R$. On considère l'inéquation $|x-a|\le r$ dont l'inconnue est le réel $x\in\R$.
+
+	\begin{itemize}
+		\item Si $r\ge0$, l'ensemble des solutions est l'intervalle $S=\ff{a-r}{a+r}$.
+		\item Si $r<0$, il n'y a pas de solutions. On note $S=\emptyset$.
+	\end{itemize}
+
+	\begin{tikzpicture}
+		\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+    	\draw[thick] (0, 0.1) -- (0, -0.1) node [above left] {0};
+    	\draw[thick] (1, 0.1) -- (1, -0.1) node [above left] {1};
+    	\draw[red, very thick] (-1, 0) --  node [below] {$\ff{a-r}{a+r}$} (5, 0);
+    	\draw[red, very thick] (2, 0.1) --  node [above] {$a=2$} (2, -0.1);
+    	\draw[red, very thick] (-0.8, 0.5) --  (-1, 0.5) -- (-1, -0.5) -- (-0.8, -0.5);
+    	\draw[red, very thick] (4.8, 0.5) --  (5, 0.5) -- (5, -0.5) -- (4.8, -0.5);
+		\draw[blue, very thick, <->] (2, -0.7) -- node[below]{$r=3$} (5, -0.7);
+	\end{tikzpicture}
+\end{prop}
+
+\begin{dem}{}{}
+	Soit $x\in\R$.
+
+	Le nombre $x$ est solution si sa distance à $a$ est inférieure à $r$.
+
+	\begin{itemize}
+		\item Si $r\ge0$, il s'agit donc de l'ensemble $\ff{a-r}{a+r}$.
+
+		Les cas extrêmes sont les cas où $|x-a|=r$. Ces cas correspondent aux deux bornes $a-r$ et $a+r$ de notre intervalle.
+
+		\item Si $r<0$, c'est impossible, car une distance est toujours positive.
+	\end{itemize}
+\end{dem}
+
+\begin{defi}{Intervalle centré}{}
+	Un intervalle de la forme $\ff{a-r}{a+r}$ est appelé un \textbf{intervalle centré} en $a$ et d'amplitude (ou de précision) $r$.
+\end{defi}
+
+\begin{ex}{}{}
+	Un encadrement de $\sqrt{7}\approx 2.64575131$ à $10^-4$ près est donné par $ 2.6457 \le \sqrt{7} \le 2.6458$.
+
+	On peut écrire cela sous forme d'intervalle centré. Soit $I=\ff{2.64575-0.00005}{2.64575+0.00005}=\ff{a-r}{a+r}$ avec $a=2.64575$ et $r=0.00005$. On a $\sqrt{7} \in I$.
+\end{ex}
+
+\begin{prop}{}{}
+	Soit $a\in\R$ et $r>0$. On obtient de même que :
+
+	\begin{itemize}
+		\item
+		L'ensemble des solutions de $|x-a|<r$ est $S=\oo{a-r}{a+r}$.
+
+		\begin{tikzpicture}
+		\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+    	\draw[red, very thick] (-1, 0) --  node [below] {$\oo{a-r}{a+r}$} (5, 0);
+    	\draw[red, very thick] (2, 0.1) --  node [above] {$a$} (2, -0.1);
+    	\draw[red, very thick] (-1.2, 0.5) --  (-1, 0.5) -- (-1, -0.5) -- (-1.2, -0.5);
+    	\draw[red, very thick] (5.2, 0.5) --  (5, 0.5) -- (5, -0.5) -- (5.2, -0.5);
+		\end{tikzpicture}
+
+		\item L'ensemble des solutions de $|x-a|\ge r$ est $S=\of{-\infty}{a-r}\cup \fo{a+r}{+\infty}$.
+
+				\begin{tikzpicture}
+		\draw (-2,-1) grid (7,1);
+    	\draw[->, thick] (-2,0) -- (7,0);
+		\node[below, red] at  (2, -0.1){$\of{-\infty}{a-r}\cup \fo{a+r}{+\infty}$};
+    	\draw[red, very thick] (5, 0) --   (7, 0);
+    	\draw[red, very thick] (-2, 0) --   (-1, 0);
+    	\draw[red, very thick] (2, 0.1) --  node [above] {$a$} (2, -0.1);
+    	\draw[red, very thick] (-1.2, 0.5) --  (-1, 0.5) -- (-1, -0.5) -- (-1.2, -0.5);
+    	\draw[red, very thick] (5.2, 0.5) --  (5, 0.5) -- (5, -0.5) -- (5.2, -0.5);
+		\end{tikzpicture}
+
+
+
+		\item L'ensemble des solutions de $|x-a|< r$ est $S=\oo{-\infty}{a-r}\cup \oo{a+r}{+\infty}$.
+
+		\begin{tikzpicture}
+			\draw (-2,-1) grid (7,1);
+			\draw[->, thick] (-2,0) -- (7,0);
+			\draw[red, very thick] (-1, 0) --  (-2, 0);
+			\draw[red, very thick] (5, 0) --   (7, 0);
+			\draw[red, very thick] (2, 0.1) --  node [above] {$a$} (2, -0.1);
+			\node[below, red] at  (2, -0.1){$\oo{-\infty}{a-r}\cup \oo{a+r}{+\infty}$};
+			\draw[red, very thick] (-0.8, 0.5) --  (-1, 0.5) -- (-1, -0.5) -- (-0.8, -0.5);
+			\draw[red, very thick] (4.8, 0.5) --  (5, 0.5) -- (5, -0.5) -- (4.8, -0.5);
+			\end{tikzpicture}
+
+		\end{itemize}
+\end{prop}
+
+
+\section{Puissances d'un nombre}
+% Règles de calcul sur les puissances entières relatives, sur les racines carrées.
+
+\begin{defi}{Puissance d'un nombre}{}
+  Soient $n\in\N^*$ et $x\in\R$.
+
+  \begin{itemize}
+	\item
+	$x^n= x\times x \times \dots\times x$
+	\item Pour $x\ne0$, $x^{-n}=\frac{1}{x^n}$
+  \end{itemize}
+\end{defi}
+
+\begin{rems}{}{}
+	\begin{itemize}
+		\item
+		Par convention, pour $x\ne0$, $x^0=1$.
+		\item
+		Dans le cas particulier $n=-1$ on obtient $x^{-1}=\frac{1}{x}$.
+	\end{itemize}
+\end{rems}
+
+\textit{\og Gros, c'est la puissance, rien que la puissance, respecte le protocole, gros y'a pas d'secret.\fg{}} --- La puissance, MHD
+
+\begin{prop}{Règles de calcul avec les puissances}{}
+	Soient $a\in\R$, $b\in\R$, $n\in\N$ et $m\in\N$. On a :
+	\begin{itemize}
+		\item le produit et quotient d'un même nombre: $a^n\times a^m = a^{n+m}$ et $\frac{a^n}{a^m} = a^{n-m}$.
+		\item le produit et le quotient à un même exposant: $(a\times b)^n = a^n \times b^n$ et $(\frac{a}{b})^n=\frac{a^n}{b^n}$.
+		\item la puissance de puissance: $(a^n)^m = a^{nm} = (a^m)^n$
+	\end{itemize}
+\end{prop}
+
+\begin{dem}{}{}
+	Prouvons que $a^n\times a^m = a^{n+m}$. On part du membre de gauche et on calcule:
+
+	$a^n\times a^m = (\underbrace{a\times a\times \dots\times a}_{n \text{ fois}}) \times (\underbrace{a\times a\times \dots\times a}_{m \text{ fois}}) = \underbrace{a\times a\times \dots\times a}_{n+m \text{ fois}} = a^{n+m}$
+
+	Prouvons que $(a\times b)^n = a^n \times b^n$. On procède de même:
+
+	$(a\times b)^n = \underbrace{(a\times b)\times(a\times b)\times \dots \times(a\times b)}_{n \text{ fois}} =  (\underbrace{a\times a\times \dots\times a}_{n \text{ fois}}) \times (\underbrace{b\times b\times \dots\times b}_{n \text{ fois}}) = a^n \times b^n$
+
+	Prouvons que $(a^n)^m = a^{nm}$. On procède de même:
+
+	$(a^n)^m = \underbrace{(a^n)\times(a^n)\times(a^n)\times\dots\times(a^n)}_{m \text{ fois}}  = a^{\underbrace{n+n+\dots+n}_{m \text{ fois}}}= a^{n\times m}$
+
+
+\end{dem}
+
+\begin{ex}{}{}
+	$A = 2^5\times2^7\times\frac{1}{8^2}\times 2^{-3} = \frac{2^5\times2^7\times2^{-3}}{(2^3)^2}  = \frac{2^{5+7-3}}{2^6} = \frac{2^9}{2^6} = 2^{9-6} = 2^3 = 8$
+\end{ex}
+
+\section{Racine carrée d'un nombre}
+\begin{defi}{Racine carrée}{}
+	Soit $x\in\R$ avec $x\ge 0$. La \textbf{racine carrée }de $x$ est l'unique nombre positif qui mis au carré donne $x$. On le note $\sqrt{x}$. La racine carrée est parfois appelée un \textbf{radical}.
+\end{defi}
+
+\begin{ex}{}{}
+On a $\sqrt{64}=8$ car $8^2=64$.
+
+On peut vérifier que $\sqrt{2.25} = 1.5$. En effet, $1.5^2 = 2.25$. Donc 1.5 est bien l'unique nombre positif qui mis au carré vaut 2.25. D'où $\sqrt{2.25} = 1.5$.
+\end{ex}
+
+\begin{rem}{}{}
+	Même si $x\in\N$, $\sqrt{x}$ peut être irrationnel. C'est le cas de $\sqrt{2}$.
+\end{rem}
+
+\begin{ex}{}{}
+  Calculons $\sqrt{a^2}$ pour différentes valeurs de $a$.
+
+  Pour $a=4$, on trouve $\sqrt{4^2} = \sqrt{16} = 4$.
+
+  Pour $a=-3$, on trouve $\sqrt{(-3)^2}=\sqrt{9}=3$.
+\end{ex}
+
+\begin{prop}{}{}
+    Soit $a\in\R$. Alors $|a|=\sqrt{a^2}$.
+\end{prop}
+
+\begin{dem}{}{}
+    Soit $a\in\R$. On distingue deux cas.
+  \begin{itemize}
+    \item Si $a\ge0$, alors d'une part $\sqrt{a^2} = a$ car $a$ est positif. C'est donc bien l'unique nombre positif qui mis au carré donne $a^2$. Dautre part, $|a| =  a$. Donc on a bien $\sqrt{a^2}=|a|$.
+    \item Si $a\le0$, on pose $b=-a$. $b$ est donc positif. On calcule alors d'une part, $\sqrt{a^2} = \sqrt{(-a)^2}=\sqrt{b^2} = b$ car $b$ est positif. Dautre part, $|a| =  -a = b$. Donc on a bien $\sqrt{a^2}=|a|$.
+  \end{itemize}
+
+\end{dem}
+
+\begin{prop}{Règles de calcul avec les racines carrées}{}
+	Soient $a\in\R$ et $b\in\R$ deux réels positifs. Soit $n\in\N$. On a :
+
+	\begin{itemize}
+		\item le produit et le quotient de racines: $\sqrt{a}\times\sqrt{b} = \sqrt{ab}$ et $\sqrt{\frac{a}{b}}=\frac{\sqrt{a}}{\sqrt{b}}$.
+		\item la racine à une certaine puissance: $\sqrt{a}^n=\sqrt{a^n}$
+	\end{itemize}
+\end{prop}
+
+\begin{rem}{}{}
+  Ces règles de calcul sont très similaires à celles avec les puissances (et ce n'est pas un hasard).
+\end{rem}
+
+\newpage
+\section*{Exercices: Bordas 2023}
+\sectionexo{Intervalle}
+\begin{bookexos}{152, 153 p.73}\end{bookexos}
+\begin{bookexo}{155 p.73}\end{bookexo}
+\begin{bookexo}{160 p.73}\end{bookexo}
+\begin{bookexos}{182-184 p.74}\end{bookexos}
+\begin{bookexos}{186, 188 p.74}\end{bookexos}
+
+\sectionexo{Valeur absolue, distance entre les réels}
+\begin{bookexo}{168 p.74}\end{bookexo}
+\begin{bookexos}{172, 174 p.74}\end{bookexos}
+\begin{bookexos}{177, 179 p.74}\end{bookexos}
+
+\sectionexo{Puissances}
+\begin{bookexo}{95 p.103}\end{bookexo}
+\begin{bookexo}{94 p.103}\end{bookexo}
+\begin{bookexos}{84, 86 p.102}\end{bookexos}
+\begin{bookexo}{89 p.102}\end{bookexo}
+\begin{bookexo}{92 p.103}\end{bookexo}
+
+\sectionexo{Racines carrées}
+\begin{bookexos}{98, 99 p.103}\end{bookexos}
+\begin{bookexo}{108 p.104}\end{bookexo}
+\begin{bookexo}{112 p.104}\end{bookexo}
+\begin{bookexo}{105 p.104}\end{bookexo}
+\begin{bookexo}{106 p.104}\end{bookexo}
+
+\newpage
+
+\chapnumber{}
+\setcounter{sectionexo}{0}
+\thispagestyle{premierepage}
+\entetecategory{Exercices}
+\enteteperso
+
+\pagenumbering{Alph}
+\section*{Bordas 2023}
+\begin{exercicesnofoot}
+\sectionexo{Intervalle [pages 73, 74]}
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_73_exo_152_152_153_154_154.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_73_exo_152_152_153_154_154.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_73_exo_155_155_156_156.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_73_exo_160.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_182_182_183_184_185_185.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_186_186_187_188_188.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_186_186_187_188_188.jpg}
+
+\sectionexo{Valeur absolue, distance entre les réels [page 74]}
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_167_167_168_169_170_170.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_172_172_173_174_175_175.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_172_172_173_174_175_175.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_177_177_178_178.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_74_exo_179.jpg}
+
+\sectionexo{Puissances [pages 102, 103]}
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_103_exo_95.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_103_exo_94.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_102_exo_84.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_102_exo_86_87.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_102_exo_89.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_103_exo_92.jpg}
+
+\sectionexo{Racines carrées [pages 103, 104]}
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_103_exo_98.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_103_exo_99_99_100_104.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_104_exo_108.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_104_exo_112_112_113_113.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_104_exo_105.jpg}
+
+\hspace{-1.1cm}
+\includegraphics[width=0.5\textwidth]{../../Seconde/Bordas_Indice_2nde_2023/Bordas_Indice_2nde_2023_p_104_exo_106.jpg}
+
+\end{exercicesnofoot}
+
+>>>>>>> 78b6b0af2f7d1786553958331fdfdd4026640752
 \end{document}
