@@ -37,22 +37,26 @@ class Exo:
         for filename in os.listdir(self.__book_path):
             if re.search(pattern, filename):
                 self._file_path = filename
-        if self._file_path is None:
-            self._file_fullpath = "Exo not found : "+book_prefix+"_p_"+str(self.pagenumber)+"_exo_" + str(required_exonumber) + ".jpg"
-        else:
-            self.__resolve_file_fullpath()
+
         self.__extract_exonumbers()
 
-    def __resolve_file_fullpath(self):
-        self._file_fullpath = self.__book_path/self._file_path
-        self._file_fullpath = self._file_fullpath.relative_to(root)
-        self._file_fullpath = str(self._file_fullpath)
-        self._file_fullpath = self._file_fullpath.replace("\\", "/")
-        curdir = str(Path(os.curdir).absolute().relative_to(root))
-        curdir = curdir.replace("\\", "/")
-        nb_parents = len(curdir.split("/"))
+    def set_location(self, output_filename):
+        directory = Path(output_filename).parent
+        self.__resolve_file_fullpath(directory)
 
-        self._file_fullpath = "".join("../" for _ in range(nb_parents)) + self._file_fullpath
+    def __resolve_file_fullpath(self, directory:Path):
+        if self._file_path is None:
+            self._file_fullpath = "Exo not found : "+self.__book_prefix+"_p_"+str(self.pagenumber)+"_exo_" + str(self.required_exonumber) + ".jpg"
+        else:
+            self._file_fullpath = self.__book_path/self._file_path
+            self._file_fullpath = self._file_fullpath.relative_to(root)
+            self._file_fullpath = str(self._file_fullpath)
+            self._file_fullpath = self._file_fullpath.replace("\\", "/")
+            curdir = str(directory.absolute().relative_to(root))
+            curdir = curdir.replace("\\", "/")
+            nb_parents = len(curdir.split("/"))
+
+            self._file_fullpath = "".join("../" for _ in range(nb_parents)) + self._file_fullpath
 
     def __extract_exonumbers(self):
         self.exonumbers = set()
@@ -85,6 +89,10 @@ class ExoSection:
                 known_exercises.update(exo.exonumbers)
         self.exos =  filtered_exos
 
+    def set_location(self, output_filename):
+        for exo in self.exos:
+            exo.set_location(output_filename)
+
     def __str__(self):
         _page_numbers = sorted(list(self.page_numbers))
         if len(_page_numbers)==0:
@@ -103,17 +111,18 @@ class ExoSection:
 class ExoPattern:
     pass
 
-def build_exercises_sheet(filename, filetitle, classname, section_title, sections:list[ExoSection], twice=False):
+def build_exercises_sheet(filename, filetitle, chapnumber, classname, section_title, sections:list[ExoSection], twice=False):
     if twice: n=2
     else: n=1
     with open(filename, "w", encoding='utf-8') as file:
         file.write(texfile_preamble)
+        file.write("\\entetecategory{Exercices}\n")
         file.write("\\titre{"+filetitle+"}\n")
+        file.write("\\chapnumber{"+chapnumber+"}\n")
         file.write("\\classe{"+classname+"}\n")
         for _ in range(n):
             file.write("\\setcounter{sectionexo}{0}\n")
             file.write("\\thispagestyle{premierepage}\n")
-            file.write("\\entetecategory{Exercices}\n")
             file.write("\\enteteperso\n\n")
             file.write("\\pagenumbering{Alph}\n")
             file.write("\\section*{"+section_title+"}\n")
@@ -130,13 +139,13 @@ def build_exercises_sheet(filename, filetitle, classname, section_title, section
 
         file.write(texfile_endamble)
 
-def read_tex_exercises(filename):
+def read_tex_exercises(filename)->list[ExoSection]:
     sections = []
-    pattern_exo = r" *\\begin{bookexo}{(\d+) p\.(\d+)}\\end{bookexo}"
-    pattern_double_exos = r" *\\begin{bookexos}{(\d+), *(\d+) p\.(\d+)*}\\end{bookexos}"
-    pattern_multi_exos = r" *\\begin{bookexos}{(\d+)-(\d+) p\.(\d+)*}\\end{bookexos}"
-    pattern_multi_exos2 = r" *\\begin{bookexos}{(\d+) à (\d+) p\.(\d+)*}\\end{bookexos}"
-    pattern_section_exo = r" *\\sectionexo{(.+)}"
+    pattern_exo = r"[ ,\t]*\\begin{bookexo}{(\d+) p\.(\d+)}\\end{bookexo}"
+    pattern_double_exos = r"[ ,\t]*\\begin{bookexos}{(\d+),[ ,\t]*(\d+) p\.(\d+)*}\\end{bookexos}"
+    pattern_multi_exos = r"[ ,\t]*\\begin{bookexos}{(\d+)-(\d+) p\.(\d+)*}\\end{bookexos}"
+    pattern_multi_exos2 = r"[ ,\t]*\\begin{bookexos}{(\d+) à (\d+) p\.(\d+)*}\\end{bookexos}"
+    pattern_section_exo = r"[ ,\t]*\\sectionexo{(.+)}"
     with open(filename, 'r', encoding='utf-8') as f:
         for line in f:
             section_match = re.match(pattern_section_exo, line)
@@ -167,7 +176,7 @@ def read_tex_exercises(filename):
                     current_section.append(Exo(pagenumber, exonumber))
     return sections
 
-def read_json_exercices(filename):
+def read_json_exercices(filename)->list[ExoSection]:
     sections = []
     with open(filename, "r", encoding="utf-8") as file:
         data = json.load(file)
@@ -178,7 +187,7 @@ def read_json_exercices(filename):
             sections.append(section)
     return sections
 
-def read_exercises(filename):
+def read_exercises(filename)->list[ExoSection]:
     extension = str(Path(filename).suffix)
     if extension == ".tex":
         return read_tex_exercises(filename)
@@ -187,16 +196,40 @@ def read_exercises(filename):
     else:
         raise Exception(f"Unrecognized extension : {extension}")
 
+def read_file_information(filename):
+    title = ""
+    chapnumber = ""
+    classname = ""
+    pattern_title = r"[ ,\t]*\\titre{([\w, ]+)}"
+    pattern_chapnumber = r"[ ,\t]*\\chapnumber{(\d+)}"
+    pattern_class = r"[ ,\t]*\\classe{([\w, ]+)}"
+
+    with open(filename, 'r', encoding='utf-8') as f:
+        line = f.readline()
+        while line!="" and (title=="" or chapnumber=="" or classname==""):
+            title_match = re.match(pattern_title, line)
+            chapnumber_match = re.match(pattern_chapnumber, line)
+            class_match = re.match(pattern_class, line)
+            if title_match:
+                title = title_match.group(1)
+            elif chapnumber_match:
+                chapnumber = chapnumber_match.group(1)
+            elif class_match:
+                classname = class_match.group(1)
+            line = f.readline()
+
+    return title, chapnumber, classname
+
 if __name__ == "__main__":
-    output_filename = "Seconde_exos.tex"
-    filetitle = ""
-    classname = "Seconde"
+    output_filename = "Exercices/feuille/Seconde_exos.tex"
     # classname = "Terminale STMG"
     section_title = "Bordas 2023"
     # section_title = "Bordas 2020"
     twice=False
-    input_filename = "Seconde_auto_inequations.tex"
+    input_filename = "Seconde_vecteurs_coordonnees.tex"
     sections = read_exercises(input_filename)
     for section in sections:
         section.filter()
-    build_exercises_sheet(output_filename, filetitle, classname, section_title, sections, twice=twice)
+        section.set_location(output_filename)
+    filetitle, chapnumber, classname = read_file_information(input_filename)
+    build_exercises_sheet(output_filename, filetitle, chapnumber, classname, section_title, sections, twice=twice)
