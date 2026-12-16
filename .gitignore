@@ -23,7 +23,6 @@
 **/figures
 **/*.docx
 **/*.url
-**/*.ggb
 
 # evaluations
 **/*_ev_*.pdf
