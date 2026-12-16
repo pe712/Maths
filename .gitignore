@@ -62,7 +62,6 @@ Terminale/T STMG/*.pdf
 !Seconde
 !Seconde/*
 Seconde/.vscode
-Seconde/Evaluations/*
-!Seconde/Evaluations/DM
+Seconde/Evaluations_cours/*
 Seconde/Ressources
 Seconde/*.pdf
